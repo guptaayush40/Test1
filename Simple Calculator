@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple animation for button press */
+        .btn-press {
+            transform: scale(0.95);
+            transition: transform 0.1s ease-in-out;
+        }
+        /* Custom scrollbar for the display */
+        #display::-webkit-scrollbar {
+            height: 4px;
+        }
+        #display::-webkit-scrollbar-thumb {
+            background-color: #4a5568;
+            border-radius: 2px;
+        }
+        #display::-webkit-scrollbar-track {
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-sm mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Display Screen -->
+        <div class="p-6">
+            <div id="display" class="bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg p-4 text-right text-4xl font-semibold break-all h-24 overflow-x-auto overflow-y-hidden flex items-end justify-end">
+                <span id="display-text">0</span>
+            </div>
+        </div>
+
+        <!-- Buttons Grid -->
+        <div class="grid grid-cols-4 gap-4 p-6 bg-gray-50 dark:bg-gray-800/50">
+            <!-- Row 1 -->
+            <button data-key="C" class="calculator-btn bg-red-400 hover:bg-red-500 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">C</button>
+            <button data-key="DEL" class="calculator-btn bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">DEL</button>
+            <button data-key="/" class="calculator-btn operator-btn bg-orange-400 hover:bg-orange-500 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">/</button>
+            <button data-key="*" class="calculator-btn operator-btn bg-orange-400 hover:bg-orange-500 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">*</button>
+
+            <!-- Row 2 -->
+            <button data-key="7" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">7</button>
+            <button data-key="8" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">8</button>
+            <button data-key="9" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">9</button>
+            <button data-key="-" class="calculator-btn operator-btn bg-orange-400 hover:bg-orange-500 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">-</button>
+
+            <!-- Row 3 -->
+            <button data-key="4" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">4</button>
+            <button data-key="5" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">5</button>
+            <button data-key="6" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">6</button>
+            <button data-key="+" class="calculator-btn operator-btn bg-orange-400 hover:bg-orange-500 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">+</button>
+
+            <!-- Row 4 -->
+            <button data-key="1" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">1</button>
+            <button data-key="2" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">2</button>
+            <button data-key="3" class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">3</button>
+            <button data-key="=" class="calculator-btn row-span-2 bg-blue-500 hover:bg-blue-600 text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">=</button>
+            
+            <!-- Row 5 -->
+            <button data-key="0" class="calculator-btn number-btn col-span-2 bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">0</button>
+            <button data-key="." class="calculator-btn number-btn bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-2xl p-4 rounded-lg shadow-md transition-all duration-200">.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display-text');
+        const buttons = document.querySelectorAll('.calculator-btn');
+
+        let currentInput = '0';
+        let operator = null;
+        let previousInput = null;
+        let shouldResetDisplay = false;
+
+        // Function to update the display
+        function updateDisplay() {
+            display.textContent = currentInput;
+            // Scroll to the end of the display
+            const displayContainer = document.getElementById('display');
+            displayContainer.scrollLeft = displayContainer.scrollWidth;
+        }
+
+        // Handles all button clicks
+        function handleButtonClick(key) {
+            // Add visual feedback for button press
+            const buttonElement = document.querySelector(`button[data-key="${key}"]`);
+            if (buttonElement) {
+                buttonElement.classList.add('btn-press');
+                setTimeout(() => buttonElement.classList.remove('btn-press'), 100);
+            }
+
+            if (key >= '0' && key <= '9') {
+                handleNumber(key);
+            } else if (key === '.') {
+                handleDecimal();
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                handleOperator(key);
+            } else if (key === '=') {
+                handleEquals();
+            } else if (key === 'C') {
+                clearCalculator();
+            } else if (key === 'DEL') {
+                deleteLastChar();
+            }
+
+            updateDisplay();
+        }
+
+        // --- Handler Functions ---
+        
+        function handleNumber(number) {
+            if (currentInput === '0' || shouldResetDisplay) {
+                currentInput = number;
+                shouldResetDisplay = false;
+            } else {
+                currentInput += number;
+            }
+        }
+
+        function handleDecimal() {
+            if (shouldResetDisplay) {
+                currentInput = '0.';
+                shouldResetDisplay = false;
+                return;
+            }
+            if (!currentInput.includes('.')) {
+                currentInput += '.';
+            }
+        }
+
+        function handleOperator(op) {
+            if (operator !== null && !shouldResetDisplay) {
+                handleEquals();
+            }
+            previousInput = currentInput;
+            operator = op;
+            shouldResetDisplay = true;
+        }
+
+
+        function handleEquals() {
+            if (operator === null || shouldResetDisplay) {
+                return;
+            }
+            if (operator === '/' && parseFloat(currentInput) === 0) {
+                currentInput = 'Error';
+                updateDisplay();
+                setTimeout(clearCalculator, 1500);
+                return;
+            }
+
+            try {
+                // Use Function constructor for safer evaluation than eval()
+                const result = new Function('return ' + previousInput + operator + currentInput)();
+                currentInput = String(Math.round(result * 1e12) / 1e12); // Round to avoid floating point inaccuracies
+            } catch (error) {
+                currentInput = 'Error';
+            }
+            
+            operator = null;
+            shouldResetDisplay = true;
+        }
+
+        function clearCalculator() {
+            currentInput = '0';
+            operator = null;
+            previousInput = null;
+            shouldResetDisplay = false;
+        }
+
+        function deleteLastChar() {
+            if (shouldResetDisplay || currentInput.length === 1) {
+                currentInput = '0';
+            } else {
+                currentInput = currentInput.slice(0, -1);
+            }
+        }
+
+        // --- Event Listeners ---
+
+        // Listen for clicks on all buttons
+        buttons.forEach(button => {
+            button.addEventListener('click', () => handleButtonClick(button.dataset.key));
+        });
+
+        // Listen for keyboard input
+        document.addEventListener('keydown', (event) => {
+            let key = event.key;
+            if (key === 'Enter') key = '=';
+            if (key === 'Backspace') key = 'DEL';
+            if (key === 'Escape') key = 'C';
+            
+            const button = document.querySelector(`button[data-key="${key}"]`);
+            if (button) {
+                event.preventDefault(); // Prevent default browser actions
+                handleButtonClick(key);
+            }
+        });
+
+        // Initialize display
+        updateDisplay();
+    </script>
+
+</body>
+</html>
